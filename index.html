@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海陆空三栖多模态搜救无人机 - 智能应急救援解决方案</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">🚁</span>
+                <span class="logo-text">三栖搜救无人机</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#hero">首页</a></li>
+                <li><a href="#product">产品介绍</a></li>
+                <li><a href="#technology">核心技术</a></li>
+                <li><a href="#features">产品优势</a></li>
+                <li><a href="#applications">应用场景</a></li>
+                <li><a href="#specs">技术参数</a></li>
+                <li><a href="#contact">联系我们</a></li>
+            </ul>
+            <button class="menu-toggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section id="hero" class="hero">
+        <div class="hero-background"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">海陆空三栖多模态搜救无人机</h1>
+            <p class="hero-subtitle">突破场景局限 · 重塑应急救援</p>
+            <p class="hero-description">集成空中飞行、地面移动、水下巡航三大核心功能<br>专为高复杂环境下的生命搜救任务设计</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('product')">了解更多</button>
+                <button class="btn btn-secondary" onclick="scrollToSection('contact')">联系咨询</button>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>向下滚动</span>
+            <div class="scroll-arrow">↓</div>
+        </div>
+    </section>
+
+    <!-- 产品介绍 -->
+    <section id="product" class="section product-intro">
+        <div class="container">
+            <h2 class="section-title">产品介绍</h2>
+            <div class="section-subtitle">应对极端复杂环境的智能化搜救解决方案</div>
+            
+            <div class="problem-solution">
+                <div class="problem-card">
+                    <h3>传统搜救面临的挑战</h3>
+                    <ul class="challenge-list">
+                        <li>
+                            <span class="icon">⚠️</span>
+                            <div>
+                                <strong>极端复杂作业环境</strong>
+                                <p>暴雨洪涝、森林火灾、地质滑坡、地震废墟等灾害现场环境恶劣</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="icon">🚫</span>
+                            <div>
+                                <strong>单一模态装备局限</strong>
+                                <p>传统无人机仅能空中飞行，地面机器人无法跨越障碍，存在大量搜索盲区</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="icon">⏱️</span>
+                            <div>
+                                <strong>黄金救援窗口紧迫</strong>
+                                <p>72小时黄金救援期内，搜救效率低、覆盖有盲区、人员安全风险高</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="solution-card">
+                    <h3>创新解决方案</h3>
+                    <div class="solution-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">✈️</div>
+                            <h4>空中飞行</h4>
+                            <p>大范围快速覆盖搜索，最远识别距离80米</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🚗</div>
+                            <h4>地面移动</h4>
+                            <p>精准渗透排查，全地形越野通过率98%</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🌊</div>
+                            <h4>水下巡航</h4>
+                            <p>应急探测辅助，最深5米浅水区作业</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-showcase">
+                <div class="showcase-image">
+                    <div class="image-placeholder">
+                        <span>产品实物图</span>
+                    </div>
+                </div>
+                <div class="showcase-content">
+                    <h3>滑轨分离式创新设计</h3>
+                    <p class="highlight">采用"飞行与地面移动双模态核心作业、水下巡航辅助探测"的核心定位</p>
+                    <ul class="feature-list">
+                        <li>✓ 碳纤维轻量化机身，兼顾强度与负载</li>
+                        <li>✓ 滑轨分离式结构，3秒快速分离</li>
+                        <li>✓ 触点快拆系统，支持10000次插拔</li>
+                        <li>✓ 模块化设计，易维护易更换</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心技术 -->
+    <section id="technology" class="section technology">
+        <div class="container">
+            <h2 class="section-title">核心技术</h2>
+            <div class="section-subtitle">创新融合机械结构与智能控制</div>
+
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-icon">🔧</div>
+                    <h3>滑轨分离与快拆触点</h3>
+                    <p>高精度线性滑轨配合磁吸定位，±0.1mm同轴度精准对接。镀金弹簧顶针触点，接触电阻<10mΩ，支持热插拔。</p>
+                    <ul>
+                        <li>3秒快速分离</li>
+                        <li>10秒人工对接</li>
+                        <li>10000次插拔寿命</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-icon">⚡</div>
+                    <h3>多模态动力系统</h3>
+                    <p>四轴旋翼飞行系统，最大起飞重量8kg。四轮独立悬挂底盘，30°爬坡能力。水下矢量推进器，5米深度作业。</p>
+                    <ul>
+                        <li>抗风等级6级</li>
+                        <li>最小转弯半径0.5m</li>
+                        <li>水下航速2节</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-icon">🧠</div>
+                    <h3>分布式智能控制</h3>
+                    <p>主从控制架构，高速CAN总线通信。实时操作系统，控制指令延迟<50ms。支持自主作业与远程操控。</p>
+                    <ul>
+                        <li>多模态自主切换</li>
+                        <li>路径智能规划</li>
+                        <li>环境态势感知</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-icon">👁️</div>
+                    <h3>多传感器融合感知</h3>
+                    <p>384×288高分辨率热成像，测温精度±0.5℃。16线激光雷达360°避障。YOLO深度学习目标识别。</p>
+                    <ul>
+                        <li>80米识别距离</li>
+                        <li>95%识别准确率</li>
+                        <li>24小时不间断作业</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-icon">🔋</div>
+                    <h3>智能电池管理</h3>
+                    <p>5200mAh高倍率动力电池，-20℃~60℃宽温域适配。智能BMS系统，动态功率分配。30秒快换设计。</p>
+                    <ul>
+                        <li>4小时续航</li>
+                        <li>IP67防水</li>
+                        <li>热插拔支持</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-icon">📡</div>
+                    <h3>应急通信系统</h3>
+                    <p>北斗短报文卫星通信，无公网环境数据传输。实时画面回传，远程控制指令下达。失联不失控。</p>
+                    <ul>
+                        <li>无限通信距离</li>
+                        <li>双向数据传输</li>
+                        <li>极端环境保障</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 产品优势 -->
+    <section id="features" class="section features">
+        <div class="container">
+            <h2 class="section-title">产品优势</h2>
+            <div class="section-subtitle">全方位超越传统搜救装备</div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-number">01</div>
+                    <h3>全场景复杂环境适配</h3>
+                    <p>打破"只能飞、不能行"与"只能行、不能飞"的场景局限，实现全地形、全场景无缝适配。</p>
+                    <div class="feature-stats">
+                        <div class="stat">
+                            <span class="stat-value">98%</span>
+                            <span class="stat-label">复杂地形通过率</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">30倍</span>
+                            <span class="stat-label">搜索效率提升</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-number">02</div>
+                    <h3>低能见度精准识别</h3>
+                    <p>热成像与可见光双模态融合，夜间、浓雾、暴雨、植被遮挡环境下精准识别被困人员。</p>
+                    <div class="feature-stats">
+                        <div class="stat">
+                            <span class="stat-value">95%</span>
+                            <span class="stat-label">识别准确率</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value"><5%</span>
+                            <span class="stat-label">误判率</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-number">03</div>
+                    <h3>全链条应急救援</h3>
+                    <p>搜索-定位-核验-补给一体化救援，搭载物资投放、应急照明、远程喊话等模块。</p>
+                    <div class="feature-stats">
+                        <div class="stat">
+                            <span class="stat-value">5km²</span>
+                            <span class="stat-label">1小时搜索范围</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">72h</span>
+                            <span class="stat-label">黄金救援窗口</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-number">04</div>
+                    <h3>高可靠易维护</h3>
+                    <p>IP67防尘防水，模块化设计现场快速更换。5000次对接测试验证，适配极端恶劣环境。</p>
+                    <div class="feature-stats">
+                        <div class="stat">
+                            <span class="stat-value">IP67</span>
+                            <span class="stat-label">防护等级</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">5000+</span>
+                            <span class="stat-label">对接测试次数</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 应用场景 -->
+    <section id="applications" class="section applications">
+        <div class="container">
+            <h2 class="section-title">应用场景</h2>
+            <div class="section-subtitle">广泛适用于多种应急救援场景</div>
+
+            <div class="applications-grid">
+                <div class="app-card">
+                    <div class="app-image">
+                        <div class="image-placeholder">🌊</div>
+                    </div>
+                    <h3>暴雨洪涝救援</h3>
+                    <p>城市内涝与流域积水区域，飞行模态快速覆盖大面积积水区，地面模态排查建筑缝隙、涵洞等盲区，水下模态探测障碍物。</p>
+                    <ul>
+                        <li>✓ 开阔水面快速搜索</li>
+                        <li>✓ 浅滩泥泞精准排查</li>
+                        <li>✓ 水下障碍物探测</li>
+                    </ul>
+                </div>
+
+                <div class="app-card">
+                    <div class="app-image">
+                        <div class="image-placeholder">🌲</div>
+                    </div>
+                    <h3>森林火灾搜救</h3>
+                    <p>植被茂密森林区域，低空飞行热成像扫描，地面穿行精准核验，规避树木遮挡，实现无死角搜索。</p>
+                    <ul>
+                        <li>✓ 低空热成像扫描</li>
+                        <li>✓ 植被间隙穿行</li>
+                        <li>✓ 夜间无光作业</li>
+                    </ul>
+                </div>
+
+                <div class="app-card">
+                    <div class="app-image">
+                        <div class="image-placeholder">🏚️</div>
+                    </div>
+                    <h3>地震废墟救援</h3>
+                    <p>地质灾害现场，飞行模态全域态势感知，地面模态进入狭小空间与不稳定结构，降低人员进入风险。</p>
+                    <ul>
+                        <li>✓ 废墟全域扫描</li>
+                        <li>✓ 狭小空间探测</li>
+                        <li>✓ 应急物资投放</li>
+                    </ul>
+                </div>
+
+                <div class="app-card">
+                    <div class="app-image">
+                        <div class="image-placeholder">⛰️</div>
+                    </div>
+                    <h3>地质滑坡救援</h3>
+                    <p>山地崎岖地形，飞行跨越沟壑断壁，地面穿行碎石路面，全地形越野底盘适配复杂地质环境。</p>
+                    <ul>
+                        <li>✓ 30°爬坡能力</li>
+                        <li>✓ 碎石地形通过</li>
+                        <li>✓ 远程喊话引导</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="extended-apps">
+                <h3>拓展应用领域</h3>
+                <div class="extended-grid">
+                    <div class="extended-item">环境监测</div>
+                    <div class="extended-item">水下测绘</div>
+                    <div class="extended-item">物资运输</div>
+                    <div class="extended-item">边境巡逻</div>
+                    <div class="extended-item">水利防汛</div>
+                    <div class="extended-item">户外救援</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技术参数 -->
+    <section id="specs" class="section specs">
+        <div class="container">
+            <h2 class="section-title">技术参数</h2>
+            <div class="section-subtitle">专业级性能指标</div>
+
+            <div class="specs-container">
+                <div class="specs-category">
+                    <h3>整机参数</h3>
+                    <table class="specs-table">
+                        <tr>
+                            <td>最大起飞重量</td>
+                            <td>8kg</td>
+                        </tr>
+                        <tr>
+                            <td>机身材质</td>
+                            <td>碳纤维轻量化设计</td>
+                        </tr>
+                        <tr>
+                            <td>防护等级</td>
+                            <td>IP67（防尘防水）</td>
+                        </tr>
+                        <tr>
+                            <td>工作温度</td>
+                            <td>-20℃ ~ 60℃</td>
+                        </tr>
+                        <tr>
+                            <td>续航时间</td>
+                            <td>4小时+（快换电池）</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="specs-category">
+                    <h3>飞行性能</h3>
+                    <table class="specs-table">
+                        <tr>
+                            <td>飞行布局</td>
+                            <td>四轴旋翼</td>
+                        </tr>
+                        <tr>
+                            <td>悬停精度</td>
+                            <td>±10cm</td>
+                        </tr>
+                        <tr>
+                            <td>抗风等级</td>
+                            <td>6级</td>
+                        </tr>
+                        <tr>
+                            <td>定位系统</td>
+                            <td>GPS+北斗双模</td>
+                        </tr>
+                        <tr>
+                            <td>避障系统</td>
+                            <td>16线激光雷达+视觉</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="specs-category">
+                    <h3>地面性能</h3>
+                    <table class="specs-table">
+                        <tr>
+                            <td>底盘类型</td>
+                            <td>四轮独立悬挂全地形</td>
+                        </tr>
+                        <tr>
+                            <td>最大爬坡角度</td>
+                            <td>30°</td>
+                        </tr>
+                        <tr>
+                            <td>最小转弯半径</td>
+                            <td>0.5m</td>
+                        </tr>
+                        <tr>
+                            <td>离地间隙</td>
+                            <td>最大15cm（自适应）</td>
+                        </tr>
+                        <tr>
+                            <td>地形通过率</td>
+                            <td>98%</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="specs-category">
+                    <h3>感知系统</h3>
+                    <table class="specs-table">
+                        <tr>
+                            <td>热成像分辨率</td>
+                            <td>384×288</td>
+                        </tr>
+                        <tr>
+                            <td>测温精度</td>
+                            <td>±0.5℃</td>
+                        </tr>
+                        <tr>
+                            <td>识别距离</td>
+                            <td>最远80米</td>
+                        </tr>
+                        <tr>
+                            <td>识别准确率</td>
+                            <td>95%</td>
+                        </tr>
+                        <tr>
+                            <td>误判率</td>
+                            <td><5%</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="specs-category">
+                    <h3>水下性能</h3>
+                    <table class="specs-table">
+                        <tr>
+                            <td>最大深度</td>
+                            <td>5米</td>
+                        </tr>
+                        <tr>
+                            <td>水下航速</td>
+                            <td>2节</td>
+                        </tr>
+                        <tr>
+                            <td>推进系统</td>
+                            <td>矢量推进器</td>
+                        </tr>
+                        <tr>
+                            <td>防水设计</td>
+                            <td>IP67全密封</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="specs-category">
+                    <h3>控制系统</h3>
+                    <table class="specs-table">
+                        <tr>
+                            <td>控制架构</td>
+                            <td>主从分布式</td>
+                        </tr>
+                        <tr>
+                            <td>通信总线</td>
+                            <td>高速CAN</td>
+                        </tr>
+                        <tr>
+                            <td>指令延迟</td>
+                            <td><50ms</td>
+                        </tr>
+                        <tr>
+                            <td>操作系统</td>
+                            <td>实时操作系统</td>
+                        </tr>
+                        <tr>
+                            <td>通信方式</td>
+                            <td>北斗短报文卫星通信</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="section contact">
+        <div class="container">
+            <h2 class="section-title">联系我们</h2>
+            <div class="section-subtitle">获取更多产品信息与定制化解决方案</div>
+
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>咨询与合作</h3>
+                    <p>我们为应急管理部门、消防救援队伍、森林消防等机构提供专业的智能化搜救解决方案。</p>
+                    
+                    <div class="contact-items">
+                        <div class="contact-item">
+                            <div class="contact-icon">📧</div>
+                            <div>
+                                <strong>电子邮箱</strong>
+                                <p>contact@rescue-drone.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📱</div>
+                            <div>
+                                <strong>联系电话</strong>
+                                <p>400-XXX-XXXX</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div>
+                                <strong>公司地址</strong>
+                                <p>中国·北京·海淀区</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="service-areas">
+                        <h4>服务领域</h4>
+                        <div class="service-tags">
+                            <span>消防救援</span>
+                            <span>应急管理</span>
+                            <span>森林消防</span>
+                            <span>水利防汛</span>
+                            <span>地质灾害救援</span>
+                            <span>户外救援</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3>在线咨询</h3>
+                    <form id="consultForm">
+                        <div class="form-group">
+                            <input type="text" placeholder="您的姓名" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="联系电话" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="电子邮箱" required>
+                        </div>
+                        <div class="form-group">
+                            <select required>
+                                <option value="">咨询类型</option>
+                                <option value="product">产品咨询</option>
+                                <option value="tech">技术支持</option>
+                                <option value="cooperation">合作洽谈</option>
+                                <option value="custom">定制方案</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="留言内容" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">提交咨询</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>关于产品</h4>
+                    <ul>
+                        <li><a href="#product">产品介绍</a></li>
+                        <li><a href="#technology">核心技术</a></li>
+                        <li><a href="#features">产品优势</a></li>
+                        <li><a href="#specs">技术参数</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>应用场景</h4>
+                    <ul>
+                        <li><a href="#applications">暴雨洪涝救援</a></li>
+                        <li><a href="#applications">森林火灾搜救</a></li>
+                        <li><a href="#applications">地震废墟救援</a></li>
+                        <li><a href="#applications">地质滑坡救援</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>服务支持</h4>
+                    <ul>
+                        <li><a href="#contact">联系我们</a></li>
+                        <li><a href="#contact">技术支持</a></li>
+                        <li><a href="#contact">合作洽谈</a></li>
+                        <li><a href="#contact">定制方案</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>关注我们</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">微信</a>
+                        <a href="#" class="social-link">微博</a>
+                        <a href="#" class="social-link">抖音</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 海陆空三栖多模态搜救无人机. 保留所有权利.</p>
+                <p>为应急救援体系的智能化、现代化升级提供强有力的装备支撑</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

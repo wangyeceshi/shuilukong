@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三栖搜救无人机实时监控指挥平台</title>
+    <link rel="stylesheet" href="platform.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="platform-header">
+        <div class="header-left">
+            <div class="logo">
+                <span class="logo-icon">🚁</span>
+                <span class="logo-text">三栖搜救无人机指挥平台</span>
+            </div>
+            <div class="mission-info">
+                <span class="mission-label">当前任务:</span>
+                <span class="mission-name" id="missionName">森林火灾搜救-2024032601</span>
+            </div>
+        </div>
+        <div class="header-center">
+            <div class="system-time">
+                <span id="currentTime">2024-03-26 14:32:15</span>
+            </div>
+            <div class="mission-timer">
+                <span class="timer-label">任务时长:</span>
+                <span class="timer-value" id="missionTimer">02:15:32</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="connection-status online">
+                <span class="status-dot"></span>
+                <span>在线</span>
+            </div>
+            <div class="signal-strength">
+                <span class="signal-icon">📶</span>
+                <span>信号: 强</span>
+            </div>
+            <button class="btn-icon" title="设置">⚙️</button>
+            <button class="btn-icon" title="通知">🔔</button>
+            <button class="btn-icon" title="用户">👤</button>
+        </div>
+    </header>
+
+    <!-- 主内容区域 -->
+    <div class="platform-container">
+        <!-- 左侧面板 -->
+        <aside class="left-panel">
+            <!-- 无人机列表 -->
+            <div class="panel-section">
+                <div class="section-header">
+                    <h3>无人机列表</h3>
+                    <button class="btn-small">+ 添加</button>
+                </div>
+                <div class="drone-list">
+                    <div class="drone-item active" data-drone="drone-1">
+                        <div class="drone-icon">🚁</div>
+                        <div class="drone-info">
+                            <div class="drone-name">搜救-01号</div>
+                            <div class="drone-status">飞行模态 | 电量: 85%</div>
+                        </div>
+                        <div class="drone-indicator online"></div>
+                    </div>
+                    <div class="drone-item" data-drone="drone-2">
+                        <div class="drone-icon">🚁</div>
+                        <div class="drone-info">
+                            <div class="drone-name">搜救-02号</div>
+                            <div class="drone-status">地面模态 | 电量: 72%</div>
+                        </div>
+                        <div class="drone-indicator online"></div>
+                    </div>
+                    <div class="drone-item" data-drone="drone-3">
+                        <div class="drone-icon">🚁</div>
+                        <div class="drone-info">
+                            <div class="drone-name">搜救-03号</div>
+                            <div class="drone-status">待机 | 电量: 100%</div>
+                        </div>
+                        <div class="drone-indicator standby"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 快速控制 -->
+            <div class="panel-section">
+                <div class="section-header">
+                    <h3>快速控制</h3>
+                </div>
+                <div class="quick-controls">
+                    <button class="control-btn primary">
+                        <span class="btn-icon">✈️</span>
+                        <span>起飞</span>
+                    </button>
+                    <button class="control-btn">
+                        <span class="btn-icon">🔄</span>
+                        <span>模态切换</span>
+                    </button>
+                    <button class="control-btn">
+                        <span class="btn-icon">📍</span>
+                        <span>返航</span>
+                    </button>
+                    <button class="control-btn danger">
+                        <span class="btn-icon">⏹️</span>
+                        <span>紧急停止</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 任务列表 -->
+            <div class="panel-section">
+                <div class="section-header">
+                    <h3>任务列表</h3>
+                    <button class="btn-small">新建</button>
+                </div>
+                <div class="mission-list">
+                    <div class="mission-item active">
+                        <div class="mission-icon">🔥</div>
+                        <div class="mission-details">
+                            <div class="mission-title">森林火灾搜救</div>
+                            <div class="mission-meta">进行中 | 2小时15分</div>
+                        </div>
+                    </div>
+                    <div class="mission-item">
+                        <div class="mission-icon">🌊</div>
+                        <div class="mission-details">
+                            <div class="mission-title">洪涝区域搜索</div>
+                            <div class="mission-meta">已完成 | 今天 10:30</div>
+                        </div>
+                    </div>
+                    <div class="mission-item">
+                        <div class="mission-icon">🏚️</div>
+                        <div class="mission-details">
+                            <div class="mission-title">废墟生命探测</div>
+                            <div class="mission-meta">计划中 | 明天 08:00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 中央主视图 -->
+        <main class="main-view">
+            <!-- 视频回传区域 -->
+            <div class="video-section">
+                <div class="video-container main-video">
+                    <div class="video-header">
+                        <span class="video-label">主视频流 - 可见光摄像头</span>
+                        <div class="video-controls">
+                            <button class="video-btn" title="截图">📷</button>
+                            <button class="video-btn" title="录制">⏺️</button>
+                            <button class="video-btn" title="全屏">⛶</button>
+                        </div>
+                    </div>
+                    <div class="video-display">
+                        <canvas id="mainVideo"></canvas>
+                        <div class="video-overlay">
+                            <div class="overlay-info">
+                                <span>搜救-01号</span>
+                                <span class="live-indicator">● LIVE</span>
+                            </div>
+                            <div class="overlay-data">
+                                <div class="data-item">高度: 45m</div>
+                                <div class="data-item">速度: 12m/s</div>
+                                <div class="data-item">距离: 1.2km</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="video-timeline">
+                        <div class="timeline-progress" style="width: 35%"></div>
+                    </div>
+                </div>
+
+                <div class="video-grid">
+                    <div class="video-container">
+                        <div class="video-header">
+                            <span class="video-label">热成像视频</span>
+                            <button class="video-btn">⛶</button>
+                        </div>
+                        <div class="video-display thermal">
+                            <canvas id="thermalVideo"></canvas>
+                            <div class="thermal-scale">
+                                <div class="scale-bar"></div>
+                                <div class="scale-labels">
+                                    <span>40°C</span>
+                                    <span>20°C</span>
+                                    <span>0°C</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="video-container">
+                        <div class="video-header">
+                            <span class="video-label">地图视图</span>
+                            <button class="video-btn">⛶</button>
+                        </div>
+                        <div class="video-display">
+                            <div id="miniMap" class="mini-map"></div>
+                        </div>
+                    </div>
+
+                    <div class="video-container">
+                        <div class="video-header">
+                            <span class="video-label">搜救-02号</span>
+                            <button class="video-btn">⛶</button>
+                        </div>
+                        <div class="video-display">
+                            <canvas id="drone2Video"></canvas>
+                            <div class="video-overlay">
+                                <span class="offline-label">离线</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 地图与数据面板 -->
+            <div class="map-data-section">
+                <div class="map-container">
+                    <div class="map-header">
+                        <h3>实时地图追踪</h3>
+                        <div class="map-tools">
+                            <button class="map-btn active" title="卫星视图">🛰️</button>
+                            <button class="map-btn" title="地形视图">🗺️</button>
+                            <button class="map-btn" title="热力图">🔥</button>
+                            <button class="map-btn" title="测量">📏</button>
+                            <button class="map-btn" title="标注">📍</button>
+                        </div>
+                    </div>
+                    <div id="mainMap" class="main-map"></div>
+                    <div class="map-legend">
+                        <div class="legend-item">
+                            <span class="legend-icon drone-marker"></span>
+                            <span>无人机位置</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-icon target-marker"></span>
+                            <span>目标点</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-icon path-line"></span>
+                            <span>飞行路径</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-panels">
+                    <div class="data-panel">
+                        <h4>目标识别</h4>
+                        <div class="target-list">
+                            <div class="target-item priority-high">
+                                <div class="target-icon">🔴</div>
+                                <div class="target-info">
+                                    <div class="target-name">疑似人员 #1</div>
+                                    <div class="target-meta">置信度: 95% | 距离: 230m</div>
+                                    <div class="target-coords">坐标: 39.9042°N, 116.4074°E</div>
+                                </div>
+                                <button class="btn-small">定位</button>
+                            </div>
+                            <div class="target-item priority-medium">
+                                <div class="target-icon">🟡</div>
+                                <div class="target-info">
+                                    <div class="target-name">热源 #2</div>
+                                    <div class="target-meta">置信度: 72% | 距离: 450m</div>
+                                    <div class="target-coords">坐标: 39.9038°N, 116.4082°E</div>
+                                </div>
+                                <button class="btn-small">定位</button>
+                            </div>
+                            <div class="target-item priority-low">
+                                <div class="target-icon">🟢</div>
+                                <div class="target-info">
+                                    <div class="target-name">已排查区域</div>
+                                    <div class="target-meta">覆盖: 2.3km² | 用时: 45分钟</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="data-panel">
+                        <h4>实时数据</h4>
+                        <div class="realtime-data">
+                            <div class="data-row">
+                                <span class="data-label">飞行高度</span>
+                                <span class="data-value">45.2 m</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">飞行速度</span>
+                                <span class="data-value">12.5 m/s</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">GPS精度</span>
+                                <span class="data-value">±0.8 m</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">风速</span>
+                                <span class="data-value">3.2 m/s</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">环境温度</span>
+                                <span class="data-value">18.5 °C</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">湿度</span>
+                                <span class="data-value">65 %</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 右侧面板 -->
+        <aside class="right-panel">
+            <!-- 飞行参数 -->
+            <div class="panel-section">
+                <div class="section-header">
+                    <h3>飞行参数</h3>
+                </div>
+                <div class="flight-params">
+                    <div class="param-gauge">
+                        <canvas id="altitudeGauge" width="120" height="120"></canvas>
+                        <div class="gauge-label">高度 (m)</div>
+                    </div>
+                    <div class="param-gauge">
+                        <canvas id="speedGauge" width="120" height="120"></canvas>
+                        <div class="gauge-label">速度 (m/s)</div>
+                    </div>
+                    <div class="param-item">
+                        <span class="param-icon">🧭</span>
+                        <div class="param-info">
+                            <div class="param-name">航向角</div>
+                            <div class="param-value">125°</div>
+                        </div>
+                    </div>
+                    <div class="param-item">
+                        <span class="param-icon">📐</span>
+                        <div class="param-info">
+                            <div class="param-name">俯仰角</div>
+                            <div class="param-value">-5°</div>
+                        </div>
+                    </div>
+                    <div class="param-item">
+                        <span class="param-icon">🔄</span>
+                        <div class="param-info">
+                            <div class="param-name">横滚角</div>
+                            <div class="param-value">2°</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 系统状态 -->
+            <div class="panel-section">
+                <div class="section-header">
+                    <h3>系统状态</h3>
+                </div>
+                <div class="system-status">
+                    <div class="status-item">
+                        <div class="status-header">
+                            <span>电池电量</span>
+                            <span class="status-value">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%; background: #28a745;"></div>
+                        </div>
+                        <div class="status-meta">剩余飞行时间: 约 3小时20分</div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-header">
+                            <span>信号强度</span>
+                            <span class="status-value">强</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 92%; background: #00a8e8;"></div>
+                        </div>
+                        <div class="status-meta">延迟: 45ms | 丢包率: 0.2%</div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-header">
+                            <span>存储空间</span>
+                            <span class="status-value">62%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 62%; background: #ffc107;"></div>
+                        </div>
+                        <div class="status-meta">已用: 124GB / 200GB</div>
+                    </div>
+                    <div class="status-grid">
+                        <div class="status-card ok">
+                            <div class="card-icon">✓</div>
+                            <div class="card-label">飞控系统</div>
+                        </div>
+                        <div class="status-card ok">
+                            <div class="card-icon">✓</div>
+                            <div class="card-label">动力系统</div>
+                        </div>
+                        <div class="status-card ok">
+                            <div class="card-icon">✓</div>
+                            <div class="card-label">感知系统</div>
+                        </div>
+                        <div class="status-card warning">
+                            <div class="card-icon">⚠</div>
+                            <div class="card-label">通信系统</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 消息日志 -->
+            <div class="panel-section">
+                <div class="section-header">
+                    <h3>消息日志</h3>
+                    <button class="btn-small">清空</button>
+                </div>
+                <div class="message-log">
+                    <div class="log-item info">
+                        <span class="log-time">14:32:15</span>
+                        <span class="log-message">发现疑似目标，置信度95%</span>
+                    </div>
+                    <div class="log-item success">
+                        <span class="log-time">14:30:42</span>
+                        <span class="log-message">模态切换完成：飞行→地面</span>
+                    </div>
+                    <div class="log-item warning">
+                        <span class="log-time">14:28:18</span>
+                        <span class="log-message">通信信号波动，已自动切换频段</span>
+                    </div>
+                    <div class="log-item info">
+                        <span class="log-time">14:25:03</span>
+                        <span class="log-message">到达搜索区域A3</span>
+                    </div>
+                    <div class="log-item info">
+                        <span class="log-time">14:20:35</span>
+                        <span class="log-message">起飞成功，开始执行任务</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 天气信息 -->
+            <div class="panel-section">
+                <div class="section-header">
+                    <h3>天气信息</h3>
+                </div>
+                <div class="weather-info">
+                    <div class="weather-main">
+                        <div class="weather-icon">⛅</div>
+                        <div class="weather-temp">18°C</div>
+                        <div class="weather-desc">多云</div>
+                    </div>
+                    <div class="weather-details">
+                        <div class="weather-item">
+                            <span>💨 风速</span>
+                            <span>3.2 m/s</span>
+                        </div>
+                        <div class="weather-item">
+                            <span>💧 湿度</span>
+                            <span>65%</span>
+                        </div>
+                        <div class="weather-item">
+                            <span>👁️ 能见度</span>
+                            <span>10 km</span>
+                        </div>
+                        <div class="weather-item">
+                            <span>🌡️ 气压</span>
+                            <span>1013 hPa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- 底部控制栏 -->
+    <footer class="platform-footer">
+        <div class="footer-section">
+            <div class="control-group">
+                <label>飞行模式</label>
+                <select class="control-select">
+                    <option>自主飞行</option>
+                    <option>手动控制</option>
+                    <option>航点飞行</option>
+                    <option>跟随模式</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label>作业模态</label>
+                <select class="control-select">
+                    <option selected>飞行模态</option>
+                    <option>地面模态</option>
+                    <option>水下模态</option>
+                </select>
+            </div>
+        </div>
+        <div class="footer-section">
+            <div class="control-group">
+                <label>云台角度</label>
+                <input type="range" class="control-slider" min="-90" max="30" value="-15">
+                <span class="slider-value">-15°</span>
+            </div>
+            <div class="control-group">
+                <label>变焦倍率</label>
+                <input type="range" class="control-slider" min="1" max="30" value="5">
+                <span class="slider-value">5x</span>
+            </div>
+        </div>
+        <div class="footer-section">
+            <button class="footer-btn">📋 任务规划</button>
+            <button class="footer-btn">📊 数据分析</button>
+            <button class="footer-btn">💾 导出报告</button>
+            <button class="footer-btn">🔊 应急广播</button>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="platform.js"></script>
+</body>
+</html>
